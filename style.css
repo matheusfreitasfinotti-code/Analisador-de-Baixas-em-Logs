@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7f5;
+  color: #1f2937;
+}
+
+main {
+  max-width: 1000px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  color: #374151;
+}
+
+h2 {
+  margin: 6px 0 24px;
+  font-size: 18px;
+  color: #0f766e;
+}
+
+/* ---------- Resumo ---------- */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.cartao {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 14px 16px;
+  border-top: 4px solid #6b7280;
+  display: flex;
+  flex-direction: column;
+}
+
+.cartao .numero { font-size: 26px; font-weight: bold; }
+.cartao .rotulo { color: #6b7280; }
+
+.cartao-falha      { border-top-color: #dc2626; }
+.cartao-semretorno { border-top-color: #d97706; }
+.cartao-sucesso    { border-top-color: #16a34a; }
+
+/* ---------- Controles ---------- */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.botao {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.botao:hover { background: #e5e7eb; }
+
+.filtro.ativo {
+  background: #374151;
+  color: #ffffff;
+  border-color: #374151;
+}
+
+.botao-arquivo input { display: none; }
+
+.periodo { font-size: 14px; }
+
+.periodo input,
+#busca {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+#busca { flex: 1; min-width: 200px; }
+
+/* ---------- Tabela (igual ao modelo do quadro) ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+th {
+  background: #374151;
+  color: #ffffff;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  border-right: 1px solid #e5e7eb;
+  font-size: 15px;
+}
+
+/* FALHA: linha destacada e TODAS as informações em negrito */
+tr.linha-falha {
+  background: #fde2e2;
+  font-weight: bold;
+}
+
+tr.linha-falha td:first-child {
+  border-left: 5px solid #dc2626;
+}
+
+/* SEM RETORNO: destaque leve, sem negrito */
+tr.linha-semretorno {
+  background: #fef3c7;
+}
+
+.mensagem-vazia {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px;
+}
+
+.legenda {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #4b5563;
+}
+
+footer {
+  font-size: 13px;
+  color: #6b7280;
+}

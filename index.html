@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analisador de Baixas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>As operações na tabela</h1>
+    <h2 id="textoPeriodo">Período selecionado</h2>
+
+    <!-- Resumo: quantidade de operações por situação -->
+    <section class="resumo">
+      <div class="cartao"><span class="numero" id="totalGeral">0</span><span class="rotulo">Total</span></div>
+      <div class="cartao cartao-falha"><span class="numero" id="totalFalha">0</span><span class="rotulo">Falhas</span></div>
+      <div class="cartao cartao-semretorno"><span class="numero" id="totalSemRetorno">0</span><span class="rotulo">Sem retorno</span></div>
+      <div class="cartao cartao-sucesso"><span class="numero" id="totalSucesso">0</span><span class="rotulo">Sucesso</span></div>
+    </section>
+
+    <!-- Controles: arquivo, período, filtro e busca -->
+    <section class="controles">
+      <label class="botao botao-arquivo">
+        Carregar arquivo (JSON, LOG ou TXT)
+        <input type="file" id="arquivo" accept=".json,.log,.txt">
+      </label>
+
+      <label class="periodo">De <input type="time" id="horaInicio" step="1"></label>
+      <label class="periodo">até <input type="time" id="horaFim" step="1"></label>
+
+      <div class="filtros">
+        <button class="botao filtro ativo" data-filtro="Todos">Todos</button>
+        <button class="botao filtro" data-filtro="Falha">Falha</button>
+        <button class="botao filtro" data-filtro="Sem retorno">Sem retorno</button>
+        <button class="botao filtro" data-filtro="Sucesso">Sucesso</button>
+      </div>
+
+      <input type="search" id="busca" placeholder="Buscar referência ou diagnóstico...">
+    </section>
+
+    <!-- Tabela de operações -->
+    <table>
+      <thead>
+        <tr>
+          <th>Horário</th>
+          <th>Valor</th>
+          <th>Situação</th>
+          <th>Referência</th>
+          <th>Diagnóstico</th>
+        </tr>
+      </thead>
+      <tbody id="corpoTabela">
+        <!-- As linhas são criadas pelo script.js -->
+      </tbody>
+    </table>
+
+    <p id="mensagemVazia" class="mensagem-vazia" hidden>Nenhuma operação encontrada.</p>
+
+    <p class="legenda">Horário, valor e resultado aparecem em colunas próprias.</p>
+    <footer>Analisador de Baixas · Dados fictícios</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
